@@ -22,4 +22,4 @@ func _process(_delta):
 			can_close = true
 
 		if can_close and Input.is_action_just_pressed("interact"):
-			hide_dialogue()
+			call_deferred("hide_dialogue")
