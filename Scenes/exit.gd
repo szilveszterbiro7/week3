@@ -17,6 +17,8 @@ func _process(_delta):
 func _on_body_entered(body):
 	if body.name=="Player":
 		player_nearby=true
+		dialogue_manager.show_prompt("[E] Leave Hotel")
 func _on_body_exited(body):
 	if body.name=="Player":
 		player_nearby=false
+		dialogue_manager.hide_prompt()

@@ -13,10 +13,11 @@ func _process(_delta):
 				dialogue_manager.show_dialogue("DING! The bell has bing rung...But nobody answers...")
 			else: 
 				dialogue_manager.show_dialogue("You have already rung the bell.")
-
 func _on_body_entered(body):
 	if body.name=="Player":
 		player_nearby=true
+		dialogue_manager.show_prompt("[E] Ring Bell")
 func _on_body_exited(body):
 	if body.name=="Player":
 		player_nearby=false
+		dialogue_manager.hide_prompt()
