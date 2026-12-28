@@ -4,6 +4,7 @@ var has_key=false
 var bell_rung=false
 var escape=false
 var time=10.0
+var from_room_6=false
 
 @onready var sound= AudioStreamPlayer.new()
 

@@ -7,6 +7,10 @@ extends CharacterBody2D
 @onready var tabletop=get_node_or_null("../Tabletop")
 @onready var dialogue=get_node_or_null("../CanvasLayer")
 
+func _ready():
+	if get_parent().name=="Corridor" and GameManager.from_room_6:
+		position=Vector2(341,110)
+		GameManager.from_room_6=false
 func _physics_process(_delta):
 	if dialogue and dialogue.dialogue_active:
 		stop_movement()
