@@ -15,6 +15,7 @@
 [ext_resource type="PackedScene" uid="uid://c0slo0uieccfr" path="res://Scenes/effects.tscn" id="13_33xc7"]
 [ext_resource type="Script" uid="uid://cr56bddvuoaty" path="res://Scenes/exit.gd" id="14_m1vre"]
 [ext_resource type="Texture2D" uid="uid://nynkyxx4uqfv" path="res://assets/ExitDoor.png" id="14_yt43a"]
+[ext_resource type="Script" uid="uid://gxe7wt13wm3c" path="res://Scenes/flicker.gd" id="16_ncark"]
 
 [sub_resource type="SegmentShape2D" id="SegmentShape2D_0gevy"]
 a = Vector2(-13, 1121)
@@ -44,6 +45,18 @@ size = Vector2(46.5, 182)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_33xc7"]
 size = Vector2(168.5, 50.5)
+
+[sub_resource type="Gradient" id="Gradient_fkybt"]
+offsets = PackedFloat32Array(0, 0.98275864)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_eh47o"]
+gradient = SubResource("Gradient_fkybt")
+width = 512
+height = 512
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
 
 [node name="Room1" type="Node2D" unique_id=2094689066]
 position = Vector2(-286, -410)
@@ -232,6 +245,32 @@ texture = ExtResource("14_yt43a")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Exit" unique_id=92619441]
 position = Vector2(785.75, 456.75)
 shape = SubResource("RectangleShape2D_33xc7")
+
+[node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=333005222]
+color = Color(0.20392157, 0.20392157, 0.2784314, 1)
+
+[node name="PlayerLight" type="PointLight2D" parent="." unique_id=1962103837]
+position = Vector2(328, 919)
+color = Color(1, 0.83137256, 0.60784316, 1)
+energy = 0.9
+texture = SubResource("GradientTexture2D_eh47o")
+texture_scale = 0.85
+script = ExtResource("16_ncark")
+
+[node name="PlayerLight2" type="PointLight2D" parent="." unique_id=1945520890]
+position = Vector2(784, 340)
+color = Color(1, 0.83116233, 0.33183005, 1)
+energy = 0.6
+texture = SubResource("GradientTexture2D_eh47o")
+texture_scale = 0.85
+script = ExtResource("16_ncark")
+
+[node name="PlayerLight3" type="PointLight2D" parent="." unique_id=64862354]
+position = Vector2(1138, 505)
+color = Color(0.681432, 0.7062913, 0.64529705, 1)
+texture = SubResource("GradientTexture2D_eh47o")
+texture_scale = 0.85
+script = ExtResource("16_ncark")
 
 [connection signal="body_entered" from="Table" to="Table" method="_on_body_entered"]
 [connection signal="body_exited" from="Table" to="Table" method="_on_body_exited"]

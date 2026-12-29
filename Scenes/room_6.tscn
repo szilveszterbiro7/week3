@@ -10,6 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://x85u3yb5u2pg" path="res://assets/Shadow figure.png" id="8_8ghjf"]
 [ext_resource type="PackedScene" uid="uid://c00xprf463ypd" path="res://Scenes/dialogue_ui.tscn" id="8_xrrhr"]
 [ext_resource type="PackedScene" uid="uid://c0slo0uieccfr" path="res://Scenes/effects.tscn" id="10_g54qe"]
+[ext_resource type="Script" uid="uid://gxe7wt13wm3c" path="res://Scenes/flicker.gd" id="11_57u1p"]
 
 [sub_resource type="SegmentShape2D" id="SegmentShape2D_ce5me"]
 a = Vector2(-1, 703)
@@ -27,6 +28,18 @@ size = Vector2(318.8913, 714.0287)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_x6n8h"]
 size = Vector2(95, 92)
+
+[sub_resource type="Gradient" id="Gradient_i1s8s"]
+offsets = PackedFloat32Array(0, 0.98275864)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_b7q4o"]
+gradient = SubResource("Gradient_i1s8s")
+width = 512
+height = 512
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
 
 [node name="Room6" type="Node2D" unique_id=105830556]
 
@@ -112,6 +125,17 @@ texture = ExtResource("8_8ghjf")
 [node name="CanvasLayer" parent="." unique_id=239972829 instance=ExtResource("8_xrrhr")]
 
 [node name="Effects" parent="." unique_id=2129801350 instance=ExtResource("10_g54qe")]
+
+[node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=924922338]
+color = Color(0.20392157, 0.20392157, 0.2784314, 1)
+
+[node name="PlayerLight" type="PointLight2D" parent="." unique_id=1342157676]
+position = Vector2(214, 166)
+color = Color(1, 0.83137256, 0.60784316, 1)
+energy = 0.9
+texture = SubResource("GradientTexture2D_b7q4o")
+texture_scale = 0.85
+script = ExtResource("11_57u1p")
 
 [connection signal="body_entered" from="Room6Exit" to="Room6Exit" method="_on_body_entered"]
 [connection signal="body_exited" from="Room6Exit" to="Room6Exit" method="_on_body_exited"]

@@ -30,6 +30,18 @@ animations = [{
 "speed": 7.0
 }]
 
+[sub_resource type="Gradient" id="Gradient_fkybt"]
+offsets = PackedFloat32Array(0, 0.98275864)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_ce5me"]
+gradient = SubResource("Gradient_fkybt")
+width = 512
+height = 512
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
 [node name="Player" type="CharacterBody2D" unique_id=2025846468]
 script = ExtResource("1_cvnsp")
 
@@ -53,3 +65,9 @@ position = Vector2(1, -10)
 scale = Vector2(0.2792402, 0.33345616)
 sprite_frames = SubResource("SpriteFrames_2tox5")
 animation = &"idle"
+
+[node name="PlayerLight" type="PointLight2D" parent="." unique_id=858168130]
+color = Color(1, 0.8980392, 0.7058824, 1)
+energy = 1.2
+texture = SubResource("GradientTexture2D_ce5me")
+texture_scale = 1.3
