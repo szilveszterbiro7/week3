@@ -5,6 +5,7 @@ var bell_rung=false
 var escape=false
 var time=10.0
 var from_room_6=false
+var flashlight_on=true
 
 @onready var sound= AudioStreamPlayer.new()
 

@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://c2i6dvn1c0e0u" path="res://assets/idle.png" id="2_vgqql"]
 [ext_resource type="Texture2D" uid="uid://ba4nbiej06qd3" path="res://assets/playerwalk1.png" id="3_fkybt"]
 [ext_resource type="Texture2D" uid="uid://b30q7qfrg5ylo" path="res://assets/playerwalk2.png" id="4_x3wgy"]
+[ext_resource type="Script" uid="uid://tls3pg7awdo8" path="res://Scenes/flashlight.gd" id="5_fkybt"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ce5me"]
 radius = 36.0
@@ -30,12 +31,12 @@ animations = [{
 "speed": 7.0
 }]
 
-[sub_resource type="Gradient" id="Gradient_fkybt"]
+[sub_resource type="Gradient" id="Gradient_x3wgy"]
 offsets = PackedFloat32Array(0, 0.98275864)
 colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_ce5me"]
-gradient = SubResource("Gradient_fkybt")
+gradient = SubResource("Gradient_x3wgy")
 width = 512
 height = 512
 fill = 1
@@ -68,6 +69,15 @@ animation = &"idle"
 
 [node name="PlayerLight" type="PointLight2D" parent="." unique_id=858168130]
 color = Color(1, 0.8980392, 0.7058824, 1)
-energy = 1.2
+energy = 0.45
 texture = SubResource("GradientTexture2D_ce5me")
-texture_scale = 1.3
+texture_scale = 0.75
+
+[node name="Flashlight" type="Node2D" parent="." unique_id=441231524]
+script = ExtResource("5_fkybt")
+
+[node name="Beam" type="PointLight2D" parent="Flashlight" unique_id=22021174]
+position = Vector2(256, 0)
+color = Color(1, 0.9490196, 0.8392157, 1)
+energy = 1.5
+texture_scale = 2.0

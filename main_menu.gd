@@ -13,6 +13,7 @@ func start_game():
 	GameManager.escape=false
 	GameManager.time=10.0
 	GameManager.sound.stop()
+	GameManager.flashlight_on=true
 	get_tree().change_scene_to_file("res://Scenes/room_1.tscn")
 func exit_game():
 	get_tree().quit()
