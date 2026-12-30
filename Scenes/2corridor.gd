@@ -1,5 +1,7 @@
 extends Node2D
 
+@onready var player=$"../Player"
+@onready var dialogue=$"../CanvasLayer"
 
 func rect(x,y,w,h,color):
 	draw_rect(Rect2(x,y,w,h),Color(color))
@@ -43,6 +45,18 @@ func _ready():
 	wall(836,1024,40,1792)
 	wall(576,108,480,40)
 	wall(576,1940,480,40)
+func _process(_delta):
+	if dialogue.dialogue_active:
+		return
+	if player.hiding:
+		dialogue.show_prompt("[E] Leave Closet")
+	elif near_closet():
+		dialogue.show_prompt("[E] Hide")
+	else:
+		dialogue.hide_prompt()
+	if Input.is_action_just_pressed("interact"):
+		if near_closet() or player.hiding:
+			player.toggle_hiding()
 func wall(x,y,w,h):
 	var body=StaticBody2D.new()
 	var collision=CollisionShape2D.new()
@@ -52,3 +66,11 @@ func wall(x,y,w,h):
 	body.position=Vector2(x,y)
 	body.add_child(collision)
 	add_child(body)
+func near_closet():
+	var pos=player.position
+	for i in range(4):
+		var y=352+i*448
+		if abs(pos.y-y)<80:
+			if pos.x<430 or pos.x>722:
+				return true
+	return false
