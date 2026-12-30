@@ -27,24 +27,27 @@ color = Color(0.0060948264, 0.0049350676, 0.004605951, 0.314)
 
 [node name="Title" type="Label" parent="." unique_id=3271242]
 layout_mode = 0
-offset_left = -46.0
-offset_top = -8.0
-offset_right = 594.0
-offset_bottom = 187.0
+offset_left = -5.0
+offset_top = -11.0
+offset_right = 531.0
+offset_bottom = 481.0
 theme_override_colors/font_color = Color(0.8618314, 0.5126951, 0.41851303, 1)
 theme_override_colors/font_outline_color = Color(0.2627451, 0.09411765, 0, 1)
 theme_override_constants/outline_size = 20
 theme_override_font_sizes/font_size = 70
-text = "THE LAST GUEST
-Chapter 1"
+text = "THE LAST
+GUEST
+
+MIDNIGHT
+"
 horizontal_alignment = 1
 
 [node name="MenuButtons" type="VBoxContainer" parent="." unique_id=1438929496]
 layout_mode = 0
 offset_left = 4.0
-offset_top = 211.0
+offset_top = 471.0
 offset_right = 532.0
-offset_bottom = 331.0
+offset_bottom = 591.0
 theme_override_constants/separation = 20
 
 [node name="Play" type="Button" parent="MenuButtons" unique_id=214966584]

@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://cthx40utisdf6"]
+
+[ext_resource type="Script" uid="uid://cf4kn87p21gas" path="res://Scenes/cutscene.gd" id="1_vlwh7"]
+[ext_resource type="Texture2D" uid="uid://cmaunq3r0di81" path="res://assets/cutscene1.png" id="2_jd5kf"]
+[ext_resource type="Texture2D" uid="uid://bbesn2q8iaalf" path="res://assets/cutscene2.png" id="3_jd5kf"]
+[ext_resource type="Texture2D" uid="uid://gemkh2dye0tw" path="res://assets/cuutscene3.png" id="4_iy4n7"]
+[ext_resource type="Texture2D" uid="uid://boahoktgvfc8p" path="res://assets/cutscene4.png" id="5_j1a0j"]
+
+[node name="Cutscene" type="Control" unique_id=1059579111]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_vlwh7")
+pictures = Array[Texture2D]([ExtResource("2_jd5kf"), ExtResource("3_jd5kf"), ExtResource("4_iy4n7"), ExtResource("5_j1a0j")])
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1224009681]
+layout_mode = 0
+offset_right = 1153.0
+offset_bottom = 649.0
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Box" type="ColorRect" parent="." unique_id=1195837337]
+layout_mode = 0
+offset_top = 565.0
+offset_right = 1154.0
+offset_bottom = 649.0
+color = Color(0, 0, 0, 0.85882354)
+
+[node name="Dialogue" type="Label" parent="." unique_id=937815119]
+layout_mode = 0
+offset_top = 578.0
+offset_right = 958.0
+offset_bottom = 639.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 22
+autowrap_mode = 3
+
+[node name="Continue" type="Label" parent="." unique_id=1837101819]
+layout_mode = 0
+offset_left = 1033.0
+offset_top = 574.0
+offset_right = 1139.0
+offset_bottom = 645.0
+theme_override_colors/font_color = Color(1, 0.76862746, 0.46666667, 1)
+theme_override_font_sizes/font_size = 24
+text = "[ENTER]
+Continue"

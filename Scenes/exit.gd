@@ -11,7 +11,7 @@ func _process(_delta):
 			if GameManager.escape:
 				GameManager.escape = false
 				GameManager.sound.stop()
-				get_tree().change_scene_to_file("res://Scenes/escape_ending.tscn")
+				get_tree().change_scene_to_file("res://Scenes/cutscene.tscn")
 			else:
 				dialogue_manager.show_dialogue("I can't leave yet... Something is keeping me here.")
 func _on_body_entered(body):
