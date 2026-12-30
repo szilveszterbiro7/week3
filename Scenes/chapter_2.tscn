@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://b0lr6w1sylrjo"]
+
+[ext_resource type="Script" uid="uid://c4q45s01qnou7" path="res://Scenes/2corridor.gd" id="1_aq7sr"]
+[ext_resource type="PackedScene" uid="uid://b3f37gv756mx" path="res://Scenes/player.tscn" id="2_n4o8p"]
+[ext_resource type="PackedScene" uid="uid://c00xprf463ypd" path="res://Scenes/dialogue_ui.tscn" id="3_cdqkm"]
+
+[node name="Chapter2" type="Node2D" unique_id=1810232143]
+
+[node name="Corridor" type="Node2D" parent="." unique_id=1356752763]
+script = ExtResource("1_aq7sr")
+
+[node name="Player" parent="." unique_id=2025846468 instance=ExtResource("2_n4o8p")]
+position = Vector2(576, 1820)
+
+[node name="CanvasLayer" parent="." unique_id=239972829 instance=ExtResource("3_cdqkm")]
+
+[node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=587717470]
+color = Color(0.20392157, 0.20392157, 0.2784314, 1)

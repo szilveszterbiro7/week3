@@ -43,6 +43,13 @@ fill_to = Vector2(1, 0.5)
 
 [node name="Room6" type="Node2D" unique_id=105830556]
 
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1851491436]
+offset_left = -923.0
+offset_top = -458.0
+offset_right = 2018.0
+offset_bottom = 1141.0
+color = Color(0.072842635, 0.072842635, 0.072842635, 1)
+
 [node name="Floor" type="Sprite2D" parent="." unique_id=800125418]
 position = Vector2(310.75, 290.25003)
 scale = Vector2(0.48164064, 0.45117188)
