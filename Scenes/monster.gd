@@ -14,7 +14,7 @@ var bottom=1820
 var caught=false
 
 func _process(delta):
-	if caught:
+	if caught or dialogue.dialogue_active:
 		return
 	check_player()
 	if waiting or caught:
@@ -50,4 +50,3 @@ func catch_player():
 	dialogue.show_dialogue("You were caught...")
 	await get_tree().create_timer(1.5).timeout
 	get_tree().reload_current_scene()
-	

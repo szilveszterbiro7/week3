@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://c00xprf463ypd"]
 
 [ext_resource type="Script" uid="uid://dv3pbae5mciri" path="res://Scenes/dialouge.gd" id="1_q8n66"]
+[ext_resource type="Texture2D" uid="uid://bgxgaracsok15" path="res://assets/keycard.png" id="2_gsrxu"]
 
 [node name="CanvasLayer" type="CanvasLayer" unique_id=239972829]
 script = ExtResource("1_q8n66")
@@ -44,4 +45,51 @@ grow_vertical = 0
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 6
 theme_override_font_sizes/font_size = 22
+horizontal_alignment = 1
+
+[node name="KeycardPopup" type="ColorRect" parent="." unique_id=468122396]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.8627451)
+
+[node name="Title" type="Label" parent="KeycardPopup" unique_id=906725336]
+layout_mode = 0
+offset_top = 100.0
+offset_right = 1152.0
+offset_bottom = 160.0
+theme_override_colors/font_color = Color(0.9416674, 0.7230878, 1.92523e-06, 1)
+theme_override_font_sizes/font_size = 35
+text = "ITEM DISCOVERED"
+horizontal_alignment = 1
+
+[node name="Keycard" type="TextureRect" parent="KeycardPopup" unique_id=309247162]
+layout_mode = 0
+offset_left = 416.0
+offset_top = 190.0
+offset_right = 736.0
+offset_bottom = 390.0
+texture = ExtResource("2_gsrxu")
+expand_mode = 1
+
+[node name="Text" type="Label" parent="KeycardPopup" unique_id=384067842]
+layout_mode = 0
+offset_top = 425.0
+offset_right = 1152.0
+offset_bottom = 515.0
+theme_override_font_sizes/font_size = 24
+text = "You found the office keycard!
+Reach the caretaker's office."
+horizontal_alignment = 1
+
+[node name="Continue" type="Label" parent="KeycardPopup" unique_id=1140417809]
+layout_mode = 0
+offset_top = 550.0
+offset_right = 1152.0
+offset_bottom = 600.0
+theme_override_colors/font_color = Color(1, 0.76862746, 0.46666667, 1)
+theme_override_font_sizes/font_size = 20
+text = "[E] Continue"
 horizontal_alignment = 1

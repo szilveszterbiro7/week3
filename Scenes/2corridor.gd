@@ -3,6 +3,9 @@ extends Node2D
 @onready var player=$"../Player"
 @onready var dialogue=$"../CanvasLayer"
 
+var keycard_closet=randi_range(0,7)
+var has_keycard=false
+
 func rect(x,y,w,h,color):
 	draw_rect(Rect2(x,y,w,h),Color(color))
 func _draw():
@@ -45,18 +48,25 @@ func _ready():
 	wall(836,1024,40,1792)
 	wall(576,108,480,40)
 	wall(576,1940,480,40)
+	dialogue.show_dialogue.call_deferred("Something is patrolling the corridor...\nFind the office keycard hidden in one of the closets.\nPress E to continue.")
 func _process(_delta):
 	if dialogue.dialogue_active:
 		return
+	var closet_id=near_closet()
 	if player.hiding:
 		dialogue.show_prompt("[E] Leave Closet")
-	elif near_closet():
+	elif closet_id!=-1:
 		dialogue.show_prompt("[E] Hide")
 	else:
 		dialogue.hide_prompt()
 	if Input.is_action_just_pressed("interact"):
-		if near_closet() or player.hiding:
+		if player.hiding:
 			player.toggle_hiding()
+		elif closet_id!=-1:
+			player.toggle_hiding()
+			if closet_id==keycard_closet and not has_keycard:
+				has_keycard=true
+				dialogue.show_keycard()
 func wall(x,y,w,h):
 	var body=StaticBody2D.new()
 	var collision=CollisionShape2D.new()
@@ -71,6 +81,8 @@ func near_closet():
 	for i in range(4):
 		var y=352+i*448
 		if abs(pos.y-y)<80:
-			if pos.x<430 or pos.x>722:
-				return true
-	return false
+			if pos.x<430:
+				return i*2
+			elif pos.x>722:
+				return i*2+1
+	return -1
