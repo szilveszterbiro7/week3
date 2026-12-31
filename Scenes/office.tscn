@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://cj1dxqqucfhlj"]
+
+[ext_resource type="PackedScene" uid="uid://b3f37gv756mx" path="res://Scenes/player.tscn" id="1_llmbb"]
+[ext_resource type="PackedScene" uid="uid://c00xprf463ypd" path="res://Scenes/dialogue_ui.tscn" id="2_vggx3"]
+
+[node name="Office" type="Node2D" unique_id=759487721]
+
+[node name="Player" parent="." unique_id=2025846468 instance=ExtResource("1_llmbb")]
+position = Vector2(576, 500)
+
+[node name="CanvasLayer" parent="." unique_id=239972829 instance=ExtResource("2_vggx3")]

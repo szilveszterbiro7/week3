@@ -57,6 +57,11 @@ func _process(_delta):
 		dialogue.show_prompt("[E] Leave Closet")
 	elif closet_id!=-1:
 		dialogue.show_prompt("[E] Hide")
+	elif near_door():
+		if has_keycard:
+			dialogue.show_prompt("[E] Enter Office")
+		else:
+			dialogue.show_prompt("[E] Locked Door")
 	else:
 		dialogue.hide_prompt()
 	if Input.is_action_just_pressed("interact"):
@@ -67,6 +72,11 @@ func _process(_delta):
 			if closet_id==keycard_closet and not has_keycard:
 				has_keycard=true
 				dialogue.show_keycard()
+		elif near_door():
+			if has_keycard:
+				get_tree().change_scene_to_file("res://Scenes/office.tscn")
+			else:
+				dialogue.show_dialogue("The door is locked. I need a keycard.")
 func wall(x,y,w,h):
 	var body=StaticBody2D.new()
 	var collision=CollisionShape2D.new()
@@ -86,3 +96,6 @@ func near_closet():
 			elif pos.x>722:
 				return i*2+1
 	return -1
+func near_door():
+	var pos=player.position
+	return abs(pos.x-576)<100 and pos.y<220
