@@ -1,6 +1,12 @@
 extends Node2D
 
 
+@onready var player=$Player
+@onready var dialogue=$CanvasLayer
+
+var letter_read=false
+var key_returned=false
+
 func rect(x,y,w,h,color):
 	draw_rect(Rect2(x,y,w,h),Color(color))
 func _draw():
@@ -27,6 +33,12 @@ func _draw():
 	for i in range(5):
 		rect(558,216+i*8,32,3,"806d59")
 	rect(496,624,160,24,"291917")
+	if key_returned:
+		draw_circle(Vector2(640,230),10,Color("d5a452"))
+		draw_circle(Vector2(640,230),5,Color("81533c"))
+		rect(648,227,35,6,"d5a452")
+		rect(670,230,5,12,"d5a452")
+		rect(679,230,5,9,"d5a452")
 func bookshelf(x,y):
 	rect(x,y,200,140,"291917")
 	rect(x+6,y+6,188,128,"493027")
@@ -55,3 +67,27 @@ func wall(x,y,w,h):
 	body.position=Vector2(x,y)
 	body.add_child(collision)
 	add_child(body)
+func near_desk():
+	var pos=player.position
+	return abs(pos.x-576)<150 and pos.y>=314 and pos.y<400
+func _process(_delta):
+	if dialogue.dialogue_active or key_returned:
+		return
+	if near_desk():
+		if not letter_read:
+			dialogue.show_prompt("[E] Read Letter")
+		else:
+			dialogue.show_prompt("[E] Return Key")
+		if Input.is_action_just_pressed("interact"):
+			if not letter_read:
+				letter_read=true
+				dialogue.show_dialogue("You've come so far...\nLeave the caretaker's key on the desk.\nOnly then can I leave.")
+			else:
+				return_key()
+	else:
+		dialogue.hide_prompt()
+func return_key():
+	key_returned=true
+	GameManager.has_key=false
+	dialogue.hide_prompt()
+	queue_redraw()
