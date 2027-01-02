@@ -12,5 +12,31 @@ position = Vector2(576, 500)
 
 [node name="CanvasLayer" parent="." unique_id=239972829 instance=ExtResource("2_vggx3")]
 
+[node name="Safe" type="ColorRect" parent="CanvasLayer" unique_id=409276429]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0627451, 0.0627451, 0.09411765, 0.9411765)
+
+[node name="Display" type="Label" parent="CanvasLayer/Safe" unique_id=905868645]
+layout_mode = 0
+offset_top = 115.0
+offset_right = 1152.0
+offset_bottom = 185.0
+theme_override_colors/font_color = Color(0.5176471, 1, 0.6392157, 1)
+theme_override_font_sizes/font_size = 34
+text = "----"
+horizontal_alignment = 1
+
+[node name="Keys" type="GridContainer" parent="CanvasLayer/Safe" unique_id=1383783991]
+layout_mode = 0
+offset_left = 422.0
+offset_top = 200.0
+offset_right = 462.0
+offset_bottom = 240.0
+columns = 3
+
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=1546678956]
 color = Color(0.31764707, 0.26666668, 0.31764707, 1)
